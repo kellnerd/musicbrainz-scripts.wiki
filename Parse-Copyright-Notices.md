@@ -25,12 +25,12 @@ The major problem is that the userscript has to reliably detect the end of the c
 ℗ «2021 SSA Recording, LLP, under exclusive license to Republic Records, a division of UMG Recordings, Inc.»
 @tigerman325
 
-- [ ] I just noticed that on SSA Recording, LLP, on all the above, that only SSA Recording is going into the search field. The LLP is being chopped off.
+- [x] I just noticed that on SSA Recording, LLP, on all the above, that only SSA Recording is going into the search field. The LLP is being chopped off.
 @tigerman325
 
   -> a comma is interpreted as end of the name
 
-- [ ] HD Tracks API: Worked for (P) & (C), but cut off "Inc. and only searched for "The Weeknd XO". Distributed by didn't search at all.
+- [x] HD Tracks API: Worked for (P) & (C), but cut off "Inc. and only searched for "The Weeknd XO". Distributed by didn't search at all.
 "pLine": "Distributed By Republic Records.; ℗ 2011 The Weeknd XO, Inc.",
 "cLine": "© 2011 The Weeknd XO, Inc.",
 @tigerman325
