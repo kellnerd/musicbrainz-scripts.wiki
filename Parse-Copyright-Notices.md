@@ -43,3 +43,7 @@ Version 2022.1.5.3 now detects "Inc.", "Inc", "LLC" and " under " in addition to
 @tigerman325
 
   -> only comma and full stop were interpreted as end of the name
+
+- [ ] Phonographic copyright doesn't work if preceded by release label. On UMG releases this will be most of them. Did work on the copyright.
+℗Motown Records; 2021 UMG Recordings, Inc.
+© 2021 UMG Recordings, Inc.
