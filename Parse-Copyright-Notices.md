@@ -46,7 +46,7 @@ The major problem is that the userscript has to reliably detect the end of the c
 ℗ & © «Rare»
 @tigerman325
 
-- [ ] All of "Magic Quid Limited under exclusive licence to BMG Rights Management (UK) Limited" went into search and credited as.
+- [x] All of "Magic Quid Limited under exclusive licence to BMG Rights Management (UK) Limited" went into search and credited as.
 ℗ & © «2019 Magic Quid Limited under exclusive licence to BMG Rights Management (UK) Limited»
 @tigerman325
 
