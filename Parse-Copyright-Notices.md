@@ -11,17 +11,17 @@ The primary reason why I decided to fill the credit in all cases is that I don't
 
 The major problem is that the userscript has to reliably detect the end of the copyright holders name. For the easy cases that was just a comma or a full stop, but now we need a special handling for Inc, Ltd, LLP and all the others.
 
-- [ ] This one didn't work as far as adding the licensed to, it only worked for (P) & (C):
+- [x] This one didn't work as far as adding the licensed to, it only worked for (P) & (C):
 ℗ & © «2016 Maspeth Music BV, under exclusive license to Republic Records, a division of UMG Recordings, Inc. (Eddie O Ent.)»
 @tigerman325
 
   -> only matches "license**d** to"
 
-- [ ] Doesn't add licensed to, but did add (P) & (C):
+- [x] Doesn't add licensed to, but did add (P) & (C):
 © 2021 SSA Recording, LLP, under exclusive license to Republic Records, a division of UMG Recordings, Inc. ℗ 2021 SSA Recording, LLP, under exclusive license to Republic Records, a division of UMG Recordings, Inc.
 @tigerman325
 
-- [ ] Same:
+- [x] Same:
 ℗ «2021 SSA Recording, LLP, under exclusive license to Republic Records, a division of UMG Recordings, Inc.»
 @tigerman325
 
@@ -42,7 +42,7 @@ The major problem is that the userscript has to reliably detect the end of the c
 
   -> currently only expected to work for copyright notices, but I think it should be easy to support this once "distributed by" is actually supported
 
-- [ ] Didn't work without any dates:
+- [x] Didn't work without any dates:
 ℗ & © «Rare»
 @tigerman325
 
