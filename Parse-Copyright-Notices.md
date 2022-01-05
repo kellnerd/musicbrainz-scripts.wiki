@@ -1,3 +1,11 @@
+## General behavior
+
+> One issue that some editors might not like is that it fills the "credited as" field with a label name even if it's the exact same. Usually that would be left blank.
+> @tigerman325
+
+Fair point, but always filing the **credited as** field also helps to keep the exact credit if the label entity should ever be renamed (which would cause the relationship to show up under the new name if it has no credit).
+The primary reason why I decided to fill the credit in all cases is that I don't know which name the user-selected entity will have at that point and it would require additional logic to clear the credit again if it is identical. I think this should be done by MBS itself if that is the desired usage, otherwise I don't think it harms (especially if it's automated and has not to be entered by hand)?
+
 ## Collection of unsupported copyright notice formats
 
 
