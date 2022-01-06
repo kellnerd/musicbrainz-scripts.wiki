@@ -46,14 +46,16 @@ Version 2022.1.5.3 now detects "Inc.", "Inc", "LLC" and " under " (for "X under 
 
   -> only comma and full stop were interpreted as end of the name
 
-- [ ] Phonographic copyright doesn't work if preceded by release label. On UMG releases this will be most of them. Did work on the copyright.
+- [x] Phonographic copyright doesn't work if preceded by release label. On UMG releases this will be most of them. Did work on the copyright.
 ℗Motown Records; 2021 UMG Recordings, Inc.
 © 2021 UMG Recordings, Inc.
 
-  -> Is there always a semicolon? It would be easy to skip the release label part in that case
+  -> Is there always a semicolon? It would be easy to skip the release label part in that case. _Done: Skip based on the presence of the semicolon._
 
-- [ ] Doesn't recognize multi label splits as separate releases. Shows as "Shady Records/Aftermath Records/Interscope Records" on search and credited as. Maybe "/" should be treated as a stop, but then there are a few labels where that's part of the name. In this case, it's 3 labels.
+- [x] Doesn't recognize multi label splits as separate releases. Shows as "Shady Records/Aftermath Records/Interscope Records" on search and credited as. Maybe "/" should be treated as a stop, but then there are a few labels where that's part of the name. In this case, it's 3 labels.
 ℗ «2012 Shady Records/Aftermath Records/Interscope Records»
 
   -> I could split names at slashes if that case is more common than label names which actually contain slashes. Do you have any other examples or perceived statistics?
-  - Universal Music A/S
+  - Universal Music A/S 
+
+    -> Decided to split only if the resulting parts have at least two word characters to avoid splitting company suffixes like A/S, other cases should be rare and it's easier to cancel unwanted additional rel dialogs than to add those that were missed.
