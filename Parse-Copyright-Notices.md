@@ -48,5 +48,9 @@ Version 2022.1.5.3 now detects "Inc.", "Inc", "LLC" and " under " in addition to
 ℗Motown Records; 2021 UMG Recordings, Inc.
 © 2021 UMG Recordings, Inc.
 
+  -> Is there always a semicolon? It would be easy to skip the release label part in that case
+
 - [ ] Doesn't recognize multi label splits as separate releases. Shows as "Shady Records/Aftermath Records/Interscope Records" on search and credited as. Maybe "/" should be treated as a stop, but then there are a few labels where that's part of the name. In this case, it's 3 labels.
-℗ «2012 Shady Records/Aftermath Records/Interscope Records»  
+℗ «2012 Shady Records/Aftermath Records/Interscope Records»
+
+  -> I could split names at slashes if that case is more common than label names which actually contain slashes. Do you have any other examples or perceived statistics?
