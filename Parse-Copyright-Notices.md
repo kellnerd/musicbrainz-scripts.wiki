@@ -1,8 +1,10 @@
 ## Collection of unsupported copyright notice formats
 
-The major problem is that the userscript has to reliably detect the end of the copyright holders name. For the easy cases that was just a comma or a full stop, but now we need a special handling for Inc, Ltd, LLP and all the others.
+_Entries of formats, which had caused issues previously but are supported by now, have been ticked off._
 
-Version 2022.1.5.3 now detects "Inc.", "Inc", "LLC" and " under " in addition to comma and full stop. Let me know if you find more patterns which end the name of a copyright holder.
+The major problem is that the userscript has to reliably detect the end of the copyright holder's name. For the easy cases that was just a comma or a full stop, but we also need a special handling for company suffixes after a comma.
+
+Version 2022.1.5.3 now detects "Inc.", "Inc", "LLC" and " under " (for "X under exclusive license to Y") in addition to comma and full stop. Let me know if you find more patterns which end the name of a copyright holder.
 
 - [x] This one didn't work as far as adding the licensed to, it only worked for (P) & (C):
 ℗ & © «2016 Maspeth Music BV, under exclusive license to Republic Records, a division of UMG Recordings, Inc. (Eddie O Ent.)»
