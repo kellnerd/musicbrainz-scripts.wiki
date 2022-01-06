@@ -54,3 +54,4 @@ Version 2022.1.5.3 now detects "Inc.", "Inc", "LLC" and " under " in addition to
 ℗ «2012 Shady Records/Aftermath Records/Interscope Records»
 
   -> I could split names at slashes if that case is more common than label names which actually contain slashes. Do you have any other examples or perceived statistics?
+  - Universal Music A/S
