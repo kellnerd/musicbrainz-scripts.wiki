@@ -47,3 +47,6 @@ Version 2022.1.5.3 now detects "Inc.", "Inc", "LLC" and " under " in addition to
 - [ ] Phonographic copyright doesn't work if preceded by release label. On UMG releases this will be most of them. Did work on the copyright.
 ℗Motown Records; 2021 UMG Recordings, Inc.
 © 2021 UMG Recordings, Inc.
+
+- [ ] Doesn't recognize multi label splits as separate releases. Shows as "Shady Records/Aftermath Records/Interscope Records" on search and credited as. Maybe "/" should be treated as a stop, but then there are a few labels where that's part of the name. In this case, it's 3 labels.
+℗ «2012 Shady Records/Aftermath Records/Interscope Records»  
