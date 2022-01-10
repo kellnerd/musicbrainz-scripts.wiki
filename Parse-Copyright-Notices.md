@@ -51,6 +51,7 @@ Version 2022.1.5.3 now detects "Inc.", "Inc", "LLC" and " under " (for "X under 
 © 2021 UMG Recordings, Inc.
 
   -> Is there always a semicolon? It would be easy to skip the release label part in that case. _Done: Skip based on the presence of the semicolon._
+    Answer: Yeah. Most of the time I think there is a semicolon. I saw some of the working now, so looks like you fixed it.
 
 - [x] Doesn't recognize multi label splits as separate releases. Shows as "Shady Records/Aftermath Records/Interscope Records" on search and credited as. Maybe "/" should be treated as a stop, but then there are a few labels where that's part of the name. In this case, it's 3 labels.
 ℗ «2012 Shady Records/Aftermath Records/Interscope Records»
@@ -59,3 +60,5 @@ Version 2022.1.5.3 now detects "Inc.", "Inc", "LLC" and " under " (for "X under 
   - Universal Music A/S 
 
     -> Decided to split only if the resulting parts have at least two word characters to avoid splitting company suffixes like A/S, other cases should be rare and it's easier to cancel unwanted additional rel dialogs than to add those that were missed.
+- [ ] Found new common combination that doesn't work well right now for obvious reasons. It actually only searches "Warner Music Nashville LLC for the U" because of the period and then never even looks for WEA International Inc.
+℗ & © «2020 Warner Music Nashville LLC for the U.S. and WEA International Inc. for the world outside the U.S.»
