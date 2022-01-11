@@ -1,3 +1,7 @@
+## Supported formats
+
+If you want to know the exact details, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L3-L9). You can find lots of tools which can explain them to you, e.g. https://regex101.com or this beautiful [railroad diagram renderer](https://regexper.com/?#%2F%28%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3A.%2B%3F%3B%29%3F%5Cs*%28%5Cd%7B4%7D%29%3F%5Cs%2B%7C%28licen%5Bsc%5Ded%3F%20%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%20by%29%5Cs%2B%29%28.%2B%3F%28%3F%3A%2C%3F%20%28%3F%3ALLC%7CLLP%7C%28%3F%3AInc%7CLtd%29%5C.%3F%29%29%3F%29%28%3F%3A%24%7C%28%3F%3D%2C%7C%5C.%7C%20under%20%29%29%2Fgim) (which unfortunately does not support lookbehinds, so I had to remove that part).
+
 ## Collection of unsupported copyright notice formats
 
 _Entries for formats, which had caused issues previously, but are supported by now, have been ticked off in this list and added to the [test cases](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/test/parseCopyright.test.js)._
