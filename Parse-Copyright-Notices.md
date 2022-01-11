@@ -1,6 +1,6 @@
 ## Collection of unsupported copyright notice formats
 
-_Entries for formats, which had caused issues previously, but are supported by now, have been ticked off in this list._
+_Entries for formats, which had caused issues previously, but are supported by now, have been ticked off in this list and added to the [test cases](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/test/parseCopyright.test.js)._
 
 The major problem is that the userscript has to reliably detect the end of the copyright holder's name. For the easy cases that was just a comma or a full stop, but we also need a special handling for company suffixes after a comma.
 
