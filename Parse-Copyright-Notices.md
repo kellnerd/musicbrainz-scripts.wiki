@@ -66,3 +66,6 @@ Version 2022.1.11 now detects "Inc." and "Ltd." (also without trailing dot), "LL
 
 - [x] Found new common combination that doesn't work well right now for obvious reasons. It actually only searches "Warner Music Nashville LLC for the U" because of the period and then never even looks for WEA International Inc.
   > ℗ & © «2020 Warner Music Nashville LLC **for the U.S.** and WEA International Inc. **for the world outside the U.S.**»
+
+- [ ] Adds "The copyright in this sound recording is owned by Pink Floyd Music Ltd." to search and skips marketed by, but it did add distributed by credit with no problem: 
+  > ℗ «2016 The copyright in this sound recording is owned by Pink Floyd Music Ltd., marketed and distributed by Sony Music Entertainment»
