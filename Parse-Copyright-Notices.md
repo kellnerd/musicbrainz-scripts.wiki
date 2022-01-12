@@ -30,6 +30,10 @@ Version 2022.1.11 now detects "Inc." and "Ltd." (also without trailing dot), "LL
     > "distributor": "Universal Music Group
     - currently only expected to work for copyright notices, but I think it should be doable to support this now that "distributed by" is actually supported
 
+- **marketed and distributed by** (multiple types)
+  - [ ] Skips marketed by, but it did add distributed by credit with no problem: 
+    > marketed and distributed by Sony Music Entertainment
+
 ### Company suffixes
 
 - **LLP**
@@ -67,8 +71,12 @@ Version 2022.1.11 now detects "Inc." and "Ltd." (also without trailing dot), "LL
 - [x] Found new common combination that doesn't work well right now for obvious reasons. It actually only searches "Warner Music Nashville LLC for the U" because of the period and then never even looks for WEA International Inc.
   > ℗ & © «2020 Warner Music Nashville LLC **for the U.S.** and WEA International Inc. **for the world outside the U.S.**»
 
-- [ ] Adds "The copyright in this sound recording is owned by Pink Floyd Music Ltd." to search and skips marketed by, but it did add distributed by credit with no problem: 
+- [ ] Adds "**The copyright in this sound recording is owned by** Pink Floyd Music Ltd." to search and skips marketed by, but it did add distributed by credit with no problem: 
   > ℗ «2016 The copyright in this sound recording is owned by Pink Floyd Music Ltd., marketed and distributed by Sony Music Entertainment»
+
+- [ ] Copyright holder is prefixed by "**The copyright in this _compilation_ is owned by**"
+  > ℗ «2016 The copyright in this compilation is owned by Pink Floyd Music Ltd., marketed and distributed by Sony Music Entertainment»
 
 - [ ] Misses "Pink Floyd (1987) Ltd." on both. Maybe the space before & after "/" messes it up. 
   > © 2016 Pink Floyd Music Ltd. / Pink Floyd (1987) Ltd. ℗ 2016 Pink Floyd Music Ltd. / Pink Floyd (1987) Ltd., marketed and distributed by Parlophone Records Ltd., a Warner Music Group Company
+  - The dot of Ltd. is interpreted as name terminator so it does not even look for the following slash.
