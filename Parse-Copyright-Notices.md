@@ -69,3 +69,6 @@ Version 2022.1.11 now detects "Inc." and "Ltd." (also without trailing dot), "LL
 
 - [ ] Adds "The copyright in this sound recording is owned by Pink Floyd Music Ltd." to search and skips marketed by, but it did add distributed by credit with no problem: 
   > ℗ «2016 The copyright in this sound recording is owned by Pink Floyd Music Ltd., marketed and distributed by Sony Music Entertainment»
+
+- [ ] Misses "Pink Floyd (1987) Ltd." on both. Maybe the space before & after "/" messes it up. 
+  > © 2016 Pink Floyd Music Ltd. / Pink Floyd (1987) Ltd. ℗ 2016 Pink Floyd Music Ltd. / Pink Floyd (1987) Ltd., marketed and distributed by Parlophone Records Ltd., a Warner Music Group Company
