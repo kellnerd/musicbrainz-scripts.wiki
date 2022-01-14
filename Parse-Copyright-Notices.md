@@ -109,3 +109,5 @@ Other critical suffixes which could possibly occur (i.e. containing dots or pref
 - [x] Misses "Pink Floyd (1987) Ltd." on both. Maybe the space before & after "/" messes it up. 
   > © 2016 Pink Floyd Music Ltd. / Pink Floyd (1987) Ltd. ℗ 2016 Pink Floyd Music Ltd. / Pink Floyd (1987) Ltd., marketed and distributed by Parlophone Records Ltd., a Warner Music Group Company
   - The dot of Ltd. is interpreted as name terminator so it does not even look for the following slash.
+- [ ] Another odd variation that's not currently searching correctly: 
+  > ℗ Digital Remaster 2011 The copyright in this sound recording is owned by Pink Floyd Music Ltd/Pink Floyd (1987) Ltd under exclusive licence to EMI Records Ltd
