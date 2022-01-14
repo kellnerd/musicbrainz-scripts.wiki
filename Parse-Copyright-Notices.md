@@ -10,9 +10,22 @@ Once the user has selected a match for a given name, the userscript **caches the
 
 Successfully parsed credit lines will be appended to the **edit note**, optionally they can also be removed from the input so that  only the skipped lines remain.
 
-## Supported formats
+## Supported notice formats and relationship types
 
-If you want to know the exact details, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L3-L9). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyear%3E%5Cd%7B4%7D%29%3F%28%3F%3A%5B%5E%2C.%5D*%5Csby%29%3F%5Cs%2B%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3AInc%7CLtd%29%5C.%3F%29%29%3F%29%28%3F%3A%28%3F%3C%3D%5C.%29%7C%24%7C%28%3F%3D%2C%7C%5C.%7C%5Csunder%5Cs%29%29%2Fgim) (where I have combined and annotated the expressions).
+The userscript performs the following steps for all copyright notices:
+
+1. **Parser**: Recognizes specific patterns in copyright notices and tries to extract the **`type`**, the **`name`** of the copyright holder and an optional **`year`** from the given input (as text). This step does neither differentiate between release and recording level relationships nor does it care whether the `name` belongs to a label or an artist.
+
+2. **Mapper**: Decides whether the copyright holder is an artist or a label and maps the `type` to an internal relationship type ID. Automatically fills the relationship dialogs with this ID, the credited `name` and the `year` before it waits for the user to select the correct target entity. If the cache already contains an entry for the correct entity type and the given `name`, the dialog can be confirmed automatically.
+
+The following formats and relationship types are supported (as prefixes of the copyright holder's name):
+- copyright symbol **©**, alternatively as **(C)**, optionally followed by the year
+- phonographic copyright symbol **℗**, alternatively as **(P)**, optionally followed by the year
+- combination of both copyright symbols **© & ℗**, in any order, separator is optional
+- legal notices **licensed to** / **licensed from** / **under exclusive license from**, alternatively spelt as *licence*
+- **distributed by**, **marketed by**, **marketed and distributed by**, in any order
+
+If you want to know the exact details about the parser, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L3-L9). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyear%3E%5Cd%7B4%7D%29%3F%28%3F%3A%5B%5E%2C.%5D*%5Csby%29%3F%5Cs%2B%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3AInc%7CLtd%29%5C.%3F%29%29%3F%29%28%3F%3A%28%3F%3C%3D%5C.%29%7C%24%7C%28%3F%3D%2C%7C%5C.%7C%5Csunder%5Cs%29%29%2Fgim) (where I have combined and annotated the expressions).
 
 ## Collection of unsupported copyright notice formats
 
