@@ -1,6 +1,6 @@
 ## Supported formats
 
-If you want to know the exact details, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L3-L9). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyear%3E%5Cd%7B4%7D%29%3F%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3AInc%7CLtd%29%5C.%3F%29%29%3F%29%28%3F%3A%28%3F%3C%3D%5C.%29%7C%24%7C%28%3F%3D%2C%7C%5C.%7C%5Csunder%5Cs%29%29%2Fgim) (where I have combined and annotated the expressions).
+If you want to know the exact details, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L3-L9). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyear%3E%5Cd%7B4%7D%29%3F%28%3F%3A%5B%5E%2C.%5D*%5Csby%29%3F%5Cs%2B%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3AInc%7CLtd%29%5C.%3F%29%29%3F%29%28%3F%3A%28%3F%3C%3D%5C.%29%7C%24%7C%28%3F%3D%2C%7C%5C.%7C%5Csunder%5Cs%29%29%2Fgim) (where I have combined and annotated the expressions).
 
 ## Collection of unsupported copyright notice formats
 
@@ -31,7 +31,7 @@ Version 2022.1.11 now detects "Inc." and "Ltd." (also without trailing dot), "LL
     - currently only expected to work for copyright notices, but I think it should be doable to support this now that "distributed by" is actually supported
 
 - **marketed and distributed by** (multiple types)
-  - [ ] Skips marketed by, but it did add distributed by credit with no problem: 
+  - [x] Skips marketed by, but it did add distributed by credit with no problem: 
     > marketed and distributed by Sony Music Entertainment
 
 ### Company suffixes
@@ -75,12 +75,12 @@ Other critical suffixes which could possibly occur (i.e. containing dots or pref
 - [x] Found new common combination that doesn't work well right now for obvious reasons. It actually only searches "Warner Music Nashville LLC for the U" because of the period and then never even looks for WEA International Inc.
   > ℗ & © «2020 Warner Music Nashville LLC **for the U.S.** and WEA International Inc. **for the world outside the U.S.**»
 
-- [ ] Adds "**The copyright in this sound recording is owned by** Pink Floyd Music Ltd." to search and skips marketed by, but it did add distributed by credit with no problem: 
+- [x] Adds "**The copyright in this sound recording is owned by** Pink Floyd Music Ltd." to search and skips marketed by, but it did add distributed by credit with no problem: 
   > ℗ «2016 The copyright in this sound recording is owned by Pink Floyd Music Ltd., marketed and distributed by Sony Music Entertainment»
 
 - [ ] Copyright holder is prefixed by "**The copyright in this _compilation_ is owned by**"
   > ℗ «2016 The copyright in this compilation is owned by Pink Floyd Music Ltd., marketed and distributed by Sony Music Entertainment»
 
-- [ ] Misses "Pink Floyd (1987) Ltd." on both. Maybe the space before & after "/" messes it up. 
+- [x] Misses "Pink Floyd (1987) Ltd." on both. Maybe the space before & after "/" messes it up. 
   > © 2016 Pink Floyd Music Ltd. / Pink Floyd (1987) Ltd. ℗ 2016 Pink Floyd Music Ltd. / Pink Floyd (1987) Ltd., marketed and distributed by Parlophone Records Ltd., a Warner Music Group Company
   - The dot of Ltd. is interpreted as name terminator so it does not even look for the following slash.
