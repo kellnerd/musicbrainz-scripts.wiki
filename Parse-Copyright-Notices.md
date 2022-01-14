@@ -45,6 +45,10 @@ Version 2022.1.11 now detects "Inc." and "Ltd." (also without trailing dot), "LL
     > "pLine": "Distributed By Republic Records.; ℗ 2011 The Weeknd XO, Inc.",
     > "cLine": "© 2011 The Weeknd XO, Inc.",
 
+Other critical suffixes which could possibly occur (i.e. containing dots or prefixed by a comma):
+- B.V.
+- S.A.
+
 ### Separators (terminate a copyright holder's name)
 
 - [x] All of "Magic Quid Limited **under exclusive licence to** BMG Rights Management (UK) Limited" went into search and credited as.
