@@ -1,3 +1,15 @@
+## Description
+
+The userscript provides a **text parser** in the release relationship editor where you can paste credits or load the contents of the release annotation. It tries to extract copyright and legal information from the text input and assists the user to create relationships for these.
+
+Relationships will be added at **release level** by default. Additionally you can create *phonographic copyright* relationships at **recording level** by ticking the checkboxes of the desired recordings.
+
+The parser generally assumes that a copyright holder is a **label** entity. It automatically opens the appropriate auto-complete dialog for all unknown names and asks the user to select or create the correct entity. Confirming the dialog creates the relationship and lets the parser continue with the next credit (cancelling the dialog skips the creation of a relationship for the current credit).
+
+Once the user has selected a match for a given name, the userscript **caches the MBID** of this match and will not ask the user to match the same name again.
+
+Successfully parsed credit lines will be appended to the **edit note**, optionally they can also be removed from the input so that  only the skipped lines remain.
+
 ## Supported formats
 
 If you want to know the exact details, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L3-L9). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyear%3E%5Cd%7B4%7D%29%3F%28%3F%3A%5B%5E%2C.%5D*%5Csby%29%3F%5Cs%2B%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3AInc%7CLtd%29%5C.%3F%29%29%3F%29%28%3F%3A%28%3F%3C%3D%5C.%29%7C%24%7C%28%3F%3D%2C%7C%5C.%7C%5Csunder%5Cs%29%29%2Fgim) (where I have combined and annotated the expressions).
