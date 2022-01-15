@@ -18,12 +18,16 @@ The userscript performs the following steps for all copyright notices:
 
 2. **Mapper**: Decides whether the copyright holder is an artist or a label and maps the `type` to an internal relationship type ID. Automatically fills the relationship dialogs with this ID, the credited `name` and the `year` (skipped if there are multiple unspecific years) before it waits for the user to select the correct target entity. If the cache already contains an entry for the correct entity type and the given `name`, the dialog can be confirmed automatically.
 
-The following formats and relationship types are supported (as prefixes of the copyright holder's name):
+The following formats and **relationship types** are supported:
 - copyright symbol **©**, alternatively as **(C)**, optionally followed by the year(s)
 - phonographic copyright symbol **℗**, alternatively as **(P)**, optionally followed by the year(s)
 - combination of both copyright symbols **© & ℗**, in any order, separator is optional
 - legal notices **licensed to** / **licensed from** / **under exclusive license from**, alternatively spelt as *licence*
 - **distributed by**, **marketed by**, **marketed and distributed by**, in any order
+
+After these types, the parser expects the name of the **copyright holder**(s), which can be either labels or artists. Multiple names have to be separated by slahes. The parser extracts the entire text until it reaches a terminator, which can be the end of the line, a comma or a full stop. Therefore, the following special cases have to be taken into account, too:
+- **under**: treated as terminator to handle "X under exclusive license by Y"
+- **company suffixes** which are following a comma or contain (optional) dots: Inc. / Ltd. / LLC / LLP
 
 If you want to know the exact details about the parser, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L3-L10). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyears%3E%5Cd%7B4%7D%28%3F%3A%5Cs*%5B%2C%26%5D%5Cs*%5Cd%7B4%7D%29*%29%3F%28%3F%3A%5B%5E%2C.%5D*%5Csby%29%3F%5Cs%2B%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3AInc%7CLtd%29%5C.%3F%29%29%3F%29%28%3F%3A%28%3F%3C%3D%5C.%29%7C%24%7C%28%3F%3D%2C%7C%5C.%7C%5Csunder%5Cs%29%29%2Fgim) (where I have combined and annotated the expressions).
 
