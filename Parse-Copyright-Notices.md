@@ -80,11 +80,14 @@ Other critical suffixes which could possibly occur (i.e. containing dots or pref
 - B.V.
 - S.A.
 
-### Separators (terminate a copyright holder's name)
+### Name terminators
 
 - [x] All of "Magic Quid Limited **under exclusive licence to** BMG Rights Management (UK) Limited" went into search and credited as.
   > ℗ & © «2019 Magic Quid Limited under exclusive licence to BMG Rights Management (UK) Limited»
   - only comma and full stop were interpreted as end of the name
+
+- [ ] Dashes instead of commas as terminators
+  > © «2020 Dollar Menu/Cosmos – a division of Cosmos Music, with the exception of track 6 & 9 2020 B3SCI International inc. under the non-exclusive license to Cosmos - a division of Cosmos Music»
 
 ### Other formats
 
