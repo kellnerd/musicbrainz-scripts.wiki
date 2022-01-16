@@ -41,7 +41,7 @@ The major problem is that the userscript has to reliably detect the end of the c
 
 Version 2022.1.11 now detects "Inc." and "Ltd." (also without trailing dot), "LLC", "LLP", and " under " (for "X under exclusive license to Y") in addition to comma and full stop. Please let me know if you find more patterns which end the name of a copyright holder.
 
-I should probably add some customization options to ignore certain special characters (terminators and split symbols) in artist and label names. Maybe a checkbox "Try to split multiple names" (enabled by default) and a text input "Name terminators" (defaults to ",|\.| under ") would be a good solution
+I should probably add some customization options to ignore certain special characters (terminators and split symbols) in artist and label names. Maybe a checkbox "Try to split multiple names" (enabled by default) or a text input "Split names by" (default: "[/&]") and a text input "Name terminators" (default: ",|\\.| under ") would be a good solution.
 
 ### Types
 
