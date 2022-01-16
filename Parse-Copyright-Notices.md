@@ -119,3 +119,5 @@ Other critical suffixes which could possibly occur (i.e. containing dots or pref
 
 - [x] Another odd variation that's not currently searching correctly: 
   > ℗ Digital Remaster 2011 The copyright in this sound recording is owned by Pink Floyd Music Ltd/Pink Floyd (1987) Ltd under exclusive licence to EMI Records Ltd
+- [ ] Copyright is spelled out on this variation. I'm assuming that it's © 2016 Pink Floyd Music Ltd..
+  > ℗ «2016 Pink Floyd Music Ltd. The copyright in this sound and audio-visual recording and artwork is owned by Pink Floyd Music Ltd.»
