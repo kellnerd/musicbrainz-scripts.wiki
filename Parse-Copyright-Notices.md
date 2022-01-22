@@ -25,8 +25,10 @@ The following formats and **relationship types** are supported:
 - legal notices **licensed to** / **licensed from** / **under exclusive license from**, alternatively spelt as *licence*
 - **distributed by**, **marketed by**, **marketed and distributed by**, in any order
 
-After these types, the parser expects the name of the **copyright holder**(s), which can be either labels or artists. Multiple names have to be separated by slashes. The parser extracts the entire text until it reaches a terminator, which can be the end of the line, a comma or a full stop. Therefore, the following special cases have to be taken into account, too:
-- **under** is treated as terminator to handle "X under exclusive license by Y"
+After these types, the parser expects the name of the **copyright holder**(s), which can be either labels or artists. Multiple names have to be separated by slashes or vertical bars (by default). The parser extracts the entire text until it reaches a terminator, which can be the end of the line, a comma or a full stop. Both the credit terminator and the name separator pattern are customizable, you can either specify a regular expression or a string for them (a blank pattern input will disable the respective feature).
+
+In case you are using the prepopulated default option for the **credit terminator**, the following special cases are taken into account, too:
+- **under** is treated as terminator to handle "X under (non-)exclusive license by Y"
 - **company suffixes** which are following a comma or contain optional dots (please report unsupported suffixes when you encounter them):
   - LLC / LLP
   - Inc. / Ltd.
@@ -41,7 +43,7 @@ The major problem is that the userscript has to reliably detect the end of the c
 
 Version 2022.1.11 now detects "Inc." and "Ltd." (also without trailing dot), "LLC", "LLP", and " under " (for "X under exclusive license to Y") in addition to comma and full stop. Please let me know if you find more patterns which end the name of a copyright holder.
 
-I should probably add some customization options to ignore certain special characters (terminators and split symbols) in artist and label names. Maybe a checkbox "Try to split multiple names" (enabled by default) or a text input "Split names by" (default: "[/&]") and a text input "Name terminators" (default: ",|\\.| under ") would be a good solution.
+Version 2022.1.21 adds some customization options to be able to ignore certain special characters (terminators and split symbols) in artist and label names.
 
 ### Types
 
