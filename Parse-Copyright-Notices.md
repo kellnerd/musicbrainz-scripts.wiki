@@ -133,8 +133,10 @@ Other critical suffixes which could possibly occur (i.e. containing dots or pref
 
 - [x] Another odd variation that's not currently searching correctly: 
   > ℗ Digital Remaster 2011 The copyright in this sound recording is owned by Pink Floyd Music Ltd/Pink Floyd (1987) Ltd under exclusive licence to EMI Records Ltd
+
 - [ ] Copyright is spelled out on this variation. I'm assuming that it's © 2016 Pink Floyd Music Ltd. BECAUSE of audio-visual & artwork. 
   > ℗ «2016 Pink Floyd Music Ltd. The copyright in this sound and audio-visual recording and artwork is owned by Pink Floyd Music Ltd.»
+  - I would say this is a won't fix, it would add complexity and is not 100% clear (e.g. is it indeed 2016). You can always force/help the parser to interpret it by adding a (C) symbol.
 
-- [ ] Use of a "|" instead of a "/":
+- [x] Use of a "|" instead of a "/":
   > ℗ «2006 Data Records|Ministry of Sound Recordings Ltd»
