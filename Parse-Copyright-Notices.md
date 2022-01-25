@@ -4,11 +4,13 @@ The userscript provides a **text parser** in the release relationship editor whe
 
 Relationships will be added at **release level** by default. Additionally you can create *phonographic copyright* relationships at **recording level** by ticking the checkboxes of the desired recordings.
 
-The parser generally assumes that a copyright holder is a **label** entity, unless the name of the copyright holder matches one of the **release artist**s. It automatically opens the appropriate auto-complete dialog for all unknown names and asks the user to select or create the correct entity. Confirming the dialog creates the relationship and lets the parser continue with the next credit (cancelling the dialog skips the creation of a relationship for the current credit).
+The parser generally assumes that a copyright holder is a **label** entity, unless the name of the copyright holder matches one of the **release artist**s. In case the detection of an artist does not work automatically, you can hold down the SHIFT key while clicking to force names to be treated as artist names.
+
+Then it opens the appropriate auto-complete dialog for all unknown names and asks the user to select or create the correct entity. Confirming the dialog creates the relationship and lets the parser continue with the next credit (cancelling the dialog skips the creation of a relationship for the current credit).
 
 Once the user has selected a match for a given name, the userscript **caches the MBID** of this match and will not ask the user to match the same name again. In case that an incorrect entity has been selected at some point, the CTRL key allows the user to bypass the cache and force a new search in order to overwrite the old cache entry.
 
-Successfully parsed credit lines will be appended to the **edit note**, optionally they can also be removed from the input so that  only the skipped lines remain.
+Successfully parsed credit lines will be appended to the **edit note**, optionally they can also be removed from the input so that only skipped (and partially parsed) lines remain.
 
 ## Supported notice formats and relationship types
 
