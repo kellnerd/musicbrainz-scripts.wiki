@@ -1,6 +1,6 @@
 ## Description
 
-The userscript provides a **text parser** in the release relationship editor where you can paste credits or load the contents of the release annotation. It tries to extract copyright and legal information from the text input and assists the user to create relationships for these.
+The userscript provides a **text parser** in the release relationship editor where you can paste credits or load the contents of the release annotation. It tries to extract copyright and legal information from each line of the text input and assists the user to create relationships for these.
 
 Relationships will be added at **release level** by default. Additionally you can create *phonographic copyright* relationships at **recording level** by ticking the checkboxes of the desired recordings.
 
