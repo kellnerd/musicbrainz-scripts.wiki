@@ -27,7 +27,9 @@ The following formats and **relationship types** are supported:
 - legal notices **licensed to** / **licensed from** / **under exclusive license from**, alternatively spelt as *licence*
 - **distributed by**, **marketed by**, **marketed and distributed by**, in any order
 
-After these types, the parser expects the name of the **copyright holder**(s), which can be either labels or artists. Multiple names have to be separated by slashes or vertical bars (by default). The parser extracts the entire text until it reaches a terminator, which can be the end of the line, a comma or a full stop. Both the credit terminator and the name separator pattern are customizable, you can either specify a regular expression or a string for them (a blank pattern input will disable the respective feature).
+After these types, the parser expects the name of the **copyright holder**(s), which can be either labels or artists. Multiple names have to be separated by slashes, dashes or vertical bars (by default). The parser extracts the entire text until it reaches a terminator, which can be the end of the line, a comma or a full stop.
+
+Both the credit terminator and the name separator **patterns are customizable**, you can either specify a regular expression or a string for them (a blank pattern input will disable the respective feature). In order to return to the current default values, each pattern input has a reset button.
 
 In case you are using the prepopulated default option for the **credit terminator**, the following special cases are taken into account, too:
 - **under** is treated as terminator to handle "X under (non-)exclusive license by Y"
