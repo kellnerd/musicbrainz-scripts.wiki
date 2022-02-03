@@ -143,3 +143,6 @@ Version 2022.1.21 adds some customization options to be able to ignore certain s
 
 - [x] Use of a "|" instead of a "/":
   > ℗ «2006 Data Records|Ministry of Sound Recordings Ltd»
+
+- [ ] Region specific. Usually add both to the release since they are usually worldwide releases, i.e.:
+  > ℗ & © «2008 Atlantic Recording Corporation for the United States and WEA International  Inc. for the world outside of the United States»
