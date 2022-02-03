@@ -36,8 +36,9 @@ In case you are using the prepopulated default option for the **credit terminato
 - **company suffixes** which are following a comma or contain optional dots (please report unsupported suffixes when you encounter them):
   - LLC / LLP
   - Inc. / Ltd.
+  - abbreviations with alternating letters and dots, e.g. B.V. / S.A. / Α.Ε.
 
-If you want to know the exact details about the parser, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L4-L13). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyears%3E%5Cd%7B4%7D%28%3F%3A%5Cs*%5B%2C%26%5D%5Cs*%5Cd%7B4%7D%29*%29%3F%28%3F%3A%5B%5E%2C.%5D*%5Csby%29%3F%5Cs%2B%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3AInc%7CLtd%29%5C.%3F%29%29%3F%29%28%3F%3A%24%7C%28%3F%3D%2C%7C%5C.%28%3F%3A%5CW%7C%24%29%7C%5Csunder%5Cs%29%7C%28%3F%3C%3D%5C.%29%5CW%29%2Fgim) (where I have combined and annotated the expressions).
+If you want to know the exact details about the parser, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L5-L14). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyears%3E%5Cd%7B4%7D%28%3F%3A%5Cs*%5B%2C%26%5D%5Cs*%5Cd%7B4%7D%29*%29%3F%28%3F%3A%5B%5E%2C.%5D*%5Csby%29%3F%5Cs%2B%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3A%5Cs*%5B%E2%80%93-%5D%5Cs%2B%29%3F%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3AInc%7CLtd%29%5C.%3F%7C%28%3F%3A%5Cw%5C.%29%7B2%2C%7D%29%29%3F%29%28%3F%3A%24%7C%28%3F%3D%2C%7C%5C.%28%3F%3A%5CW%7C%24%29%7C%5Csunder%5Cs%29%7C%28%3F%3C%3D%5C.%29%5CW%29%2Fgim) (where I have combined and annotated the expressions).
 
 ## Collection of unsupported copyright notice formats
 
@@ -85,14 +86,10 @@ Version 2022.1.21 adds some customization options to be able to ignore certain s
     > "cLine": "© 2011 The Weeknd XO, Inc.",
 
 - **A.E.**
-  - [ ] © Sony Music Entertainment (Greece) Α.Ε.
+  - [x] © Sony Music Entertainment (Greece) Α.Ε.
 
 - **SA/NV**
   - [ ] © EMI Belgium SA/NV
-
-Other critical suffixes which could possibly occur (i.e. containing dots or prefixed by a comma):
-- B.V.
-- S.A.
 
 ### Name terminators
 
