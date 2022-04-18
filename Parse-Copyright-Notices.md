@@ -37,8 +37,10 @@ In case you are using the prepopulated default option for the **credit terminato
   - LLC / LLP
   - Co. / Co. KG / Corp. / Inc. / Ltd.
   - abbreviations with alternating letters and dots, e.g. B.V. / S.A. / Α.Ε.
+- other **abbreviations** which are not treated as terminator or company suffix:
+  - Bros.
 
-If you want to know the exact details about the parser, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L5-L14). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyears%3E%5Cd%7B4%7D%28%3F%3A%5Cs*%5B%2C%26%2F%2B%5D%5Cs*%5Cd%7B4%7D%29*%29%3F%28%3F%3A%5B%5E%2C.%5D*%5Csby%29%3F%5Cs%2B%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3A%5Cs*%5B%E2%80%93-%5D%5Cs%2B%29%3F%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3ACorp%7CInc%7CLtd%29%5C.%3F%7CCo%5C.%28%3F%3A%5CsKG%29%3F%7C%28%3F%3A%5Cw%5C.%29%7B2%2C%7D%29%29%3F%29%28%3F%3A%24%7C%28%3F%3D%2C%7C%5C.%28%3F%3A%5CW%7C%24%29%7C%5Csunder%5Cs%29%7C%28%3F%3C%3D%5C.%29%5CW%29%2Fgim) (where I have combined and annotated the expressions).
+If you want to know the exact details about the parser, have a look at the [underlying regular expressions](https://github.com/kellnerd/musicbrainz-bookmarklets/blob/main/src/parseCopyrightNotice.js#L5-L14). You can find lots of tools which can explain them to you (e.g. https://regex101.com) or you can study this beautiful [railroad diagram representation](https://kellnerd.github.io/regexper/#%2F%28%3F%3A%28%3F%3CcopyrightPattern%3E%28%5B%C2%A9%E2%84%97%5D%28%3F%3A%5Cs*%5B%26%2B%5D%3F%5Cs*%5B%C2%A9%E2%84%97%5D%29%3F%29%28%3F%3CreleaseLabel%3E.%2B%3F%3B%29%3F%5Cs*%28%3F%3Cyears%3E%5Cd%7B4%7D%28%3F%3A%5Cs*%5B%2C%26%2F%2B%5D%5Cs*%5Cd%7B4%7D%29*%29%3F%28%3F%3A%5B%5E%2C.%5D*%5Csby%29%3F%5Cs%2B%29%7C%28%3F%3ClegalInfoPattern%3E%28%3F%3A%28%3F%3Alicen%5Bsc%5Ded%3F%5Cs%28%3F%3Ato%7Cfrom%29%7C%28%3F%3Adistributed%7Cmanufactured%7Cmarketed%29%28%3F%3A%5Csby%29%3F%29%28%3F%3A%5Csand%29%3F%5Cs%29%2B%29%29%28%3F%3A%5Cs*%5B%E2%80%93-%5D%5Cs%2B%29%3F%28%3F%3ClabelNamePattern%3E.%2B%3F%28%3F%3A%2C%3F%5Cs%28%3F%3ALLC%7CLLP%7C%28%3F%3ACorp%7CInc%7CLtd%29%5C.%3F%7CCo%5C.%28%3F%3A%5CsKG%29%3F%7C%28%3F%3A%5Cw%5C.%29%7B2%2C%7D%29%29%3F%29%28%3F%3A%24%7C%28%3F%3D%2C%7C%28%3F%3C!Bros%29%5C.%28%3F%3A%5CW%7C%24%29%7C%5Csunder%5Cs%29%7C%28%3F%3C%3D%28%3F%3C!Bros%29%5C.%29%5CW%29%2Fgim) (where I have combined and annotated the expressions).
 
 ## Collection of unsupported copyright notice formats
 
@@ -88,8 +90,8 @@ Version 2022.1.21 adds some customization options to be able to ignore certain s
 - **A.E.**
   - [x] © Sony Music Entertainment (Greece) Α.Ε.
 
-- **SA/NV**
-  - [ ] © EMI Belgium SA/NV
+- **SA/NV** (working if the minimal name length is increased to 3, i.e. by replacing \w{2} with \w{3} in the name separator pattern)
+  - [x] © EMI Belgium SA/NV
 
 ### Name terminators
 
@@ -100,8 +102,8 @@ Version 2022.1.21 adds some customization options to be able to ignore certain s
 - [ ] Dashes instead of commas as terminators
   > © «2020 Dollar Menu/Cosmos – a division of Cosmos Music, with the exception of track 6 & 9 2020 B3SCI International inc. under the non-exclusive license to Cosmos - a division of Cosmos Music»
 
-- [ ] Also problematic for artist names which contain dots:
-  > ℗ «2021 MR.BLACK & GProject»
+- [x] Also problematic for artist names which contain dots:
+  > ℗ «2021 MR.BLACK & GProject» (works with "&" as separator pattern)
 
 ### Other formats
 
